@@ -15,32 +15,25 @@ const PageTransition = ({ children }: { children: React.ReactNode }) => {
   const isTransitioning = useRef(false);
 
   useEffect(() => {
-    const createBlocks = () => {
-      if (!overlayRef.current) return;
-      overlayRef.current.innerHTML = '';
-      blocksRef.current = [];
-      for (let i = 0; i < 20; i++) {
-        const block = document.createElement('div');
-        block.className = 'block';
-        overlayRef.current.appendChild(block);
-        blocksRef.current.push(block);
-      }
-    };
-    createBlocks();
-
+    if (!overlayRef.current) return;
+    for (let i = 0; i < 20; i++) {
+      const block = document.createElement('div');
+      block.className = 'block';
+      overlayRef.current.appendChild(block);
+      blocksRef.current.push(block);
+    }
     gsap.set(blocksRef.current, { scaleX: 0, transformOrigin: 'left' });
+  }, []);
 
-    const logo = logoRef.current;
-    if (logo) {
-      const path = logo.querySelector('path');
-      if (path) {
-        const length = path.getTotalLength();
-        gsap.set(path, {
-          strokeDasharray: length,
-          strokeDashoffset: length,
-          fill: 'transparent',
-        });
-      }
+  useEffect(() => {
+    const path = logoRef.current?.querySelector('path');
+    if (path) {
+      const length = path.getTotalLength();
+      gsap.set(path, {
+        strokeDasharray: length,
+        strokeDashoffset: length,
+        fill: 'transparent',
+      });
     }
 
     const revealPage = () => {
