@@ -1,4 +1,3 @@
-import { ReactLenis } from 'lenis/react';
 import Image from 'next/image';
 import img1 from '@/assets/img/1.jpeg';
 import img2 from '@/assets/img/2.jpeg';
@@ -8,7 +7,6 @@ import img4 from '@/assets/img/4.jpeg';
 export default function Archive() {
   return (
     <>
-      <ReactLenis root />
       <div className="container">
         <div className="archive">
           <Image src={img1} alt="" />

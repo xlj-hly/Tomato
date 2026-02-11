@@ -1,8 +1,9 @@
-import './globals.css';
+import './layout.css';
 import type { Metadata } from 'next';
 import { Forum, Lora } from 'next/font/google';
 import Nav from '@/components/Nav';
 import PageTransition from '@/components/PageTransition';
+import { ReactLenis } from 'lenis/react';
 
 const forum = Forum({
   weight: '400',
@@ -32,10 +33,12 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" className={`${forum.variable} ${lora.variable}`}>
       <body>
-        <PageTransition>
-          <Nav />
-          {children}
-        </PageTransition>
+        <ReactLenis root>
+          <PageTransition>
+            <Nav />
+            {children}
+          </PageTransition>
+        </ReactLenis>
       </body>
     </html>
   );

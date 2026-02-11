@@ -1,0 +1,14 @@
+.nav-logo a {
+  font-family: var(--font-lora);
+  font-size: 1.25rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.italic {
+  font-style: italic;
+  transform: skewX(-12deg);
+}

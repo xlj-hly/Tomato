@@ -1,10 +1,15 @@
 import Link from 'next/link';
+import './index.css';
 
 const NavLogo = () => {
   return (
     <>
       <Link href="/">
-        <div>Silhouette</div>
+        <div style={{ display: 'flex' }}>
+          <div>to</div>
+          <div className="italic">m</div>
+          <div>ato</div>
+        </div>
       </Link>
     </>
   );
@@ -20,9 +25,10 @@ const Nav = () => {
       { href: '/dev', label: 'Dev' },
     ],
   };
+  const dev = 0;
   return (
     <>
-      <nav style={{ borderBottom: '1px solid red' }}>
+      <nav style={dev ? { borderBottom: '1px solid red' } : {}}>
         <div className="nav-logo">{props.logo}</div>
         <div className="nav-links">
           {props.links.map(({ href, label }) => (
